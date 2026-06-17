@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <!-- ═══════════ SIDEBAR ═══════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Logo row with collapse toggle -->
+    <div class="logo">
+      <div class="logo-text">Edu<span>Core</span></div>
+      <button class="sidebar-toggle" id="sidebarToggle" onclick="collapseSidebar()" title="Collapse sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Main Module  -->
+
+    <div class="nav-section-label" data-label="Main">Main</div>
+    <div class="nav-item active" data-tip="Dashboard">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-text">
+        <a href="index.html">Dashboard</a>
+      </span>
+    </div>
+    <div class="nav-item" data-tip="Students">
+      <span class="nav-icon">🎓</span>
+      <span class="nav-text">
+        <a href="student.html">Students</a>
+      </span>
+      <span class="nav-badge total-students-value" id="sidebar-students-badge">0</span>
+    </div>
+    <div class="nav-item" data-tip="Attendance">
+      <span class="nav-icon">✅</span>
+      <span class="nav-text">
+        <a href="#" onclick="updateNavbarTitle('Attendance')">Attendance</a>
+      </span>
+    </div>
+
+    <!-- Management Module  -->
+
+    <div class="nav-section-label" data-label="Management">
+      Management
+    </div>
+    <div class="nav-item" data-tip="Faculty">
+      <span class="nav-icon">👩‍🏫</span>
+      <span class="nav-text">
+        <a href="Teacher.html" onclick="updateNavbarTitle('Faculty')">Faculty / Staff</a>
+      </span>
+    </div>
+    <div class="nav-item" data-tip="Exams">
+      <span class="nav-icon">📝</span>
+      <span class="nav-text">
+        <a href="Exams.html" onclick="updateNavbarTitle('Exams')">Exams & Marks</a>
+      </span>
+    </div>
+    <div class="nav-item" data-tip="Finance">
+      <span class="nav-icon">💰</span>
+      <span class="nav-text">
+        <a href="#" onclick="updateNavbarTitle('Finance')">Finance</a>
+      </span>
+    </div>
+
+  </aside>
+  <!-- ----------------Aside Ends ----------------- -->
+
+  <div class="main" id="mainArea">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1 id="page-title">Attendance</h1>
+        <div class="breadcrumb" id="page-breadcrumb">Overview · Academic Year 2025–26</div>
+      </div>
+      <!-- hamburger: mobile only -->
+      <button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="topbar-right">
+        <input type="date" class="date-picker" id="datePicker" value="2025-06-02" />
+        <!-- Theme Buttons -->
+        <div class="theme-btns">
+          <button class="theme-btn" id="btnDark" title="Dark Mode" onclick="setTheme('dark')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+          </button>
+          <button class="theme-btn" id="btnLight" title="Light Mode" onclick="setTheme('light')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+              <path
+                d="M12 2a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zM4.22 4.22a1 1 0 0 1 1.42 0l.7.7a1 1 0 0 1-1.41 1.42l-.71-.71a1 1 0 0 1 0-1.41zm13.44 13.44a1 1 0 0 1 1.41 0l.71.71a1 1 0 1 1-1.41 1.41l-.71-.71a1 1 0 0 1 0-1.41zM2 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm18 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1zM4.93 17.66a1 1 0 0 1 0-1.42l.7-.7a1 1 0 1 1 1.42 1.41l-.71.71a1 1 0 0 1-1.41 0zm13.44-13.44a1 1 0 0 1 0-1.41l.71-.71a1 1 0 1 1 1.41 1.41l-.71.71a1 1 0 0 1-1.41 0z" />
+            </svg>
+          </button>
+        </div>
+        <div class="user-chip">
+          <div class="user-avatar">SA</div>
+          <div class="user-info">
+            <div class="name">Sami</div>
+            <div class="role">Admin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- -----------------top bar ends ------------------------- -->
+
+    <div class="body">
+        <div class="content" id ="attendance-table-container">
+
+        </div>
+    </div>
+   <script src="Attendence.js"></script>
+   <script src="server.js"></script>
+</body>
+</html>
