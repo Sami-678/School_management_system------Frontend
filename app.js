@@ -105,7 +105,7 @@ function updateNavbarTitle(pageName) {
 // -----------------Function for fetching total fees--------------------------
 
 function fetchTotalFees() {
-    const targetUrl = "http://localhost:8000/api/stats/total-fees";
+    const targetUrl = "https://school-management-system-backend-kappa.vercel.app/api/stats/total-fees";
 
     fetch(targetUrl)
         .then((response) => {
@@ -137,7 +137,7 @@ function fetchTotalFees() {
 
 // -----------------Function for fetching outstanding dues--------------------------
 function fetchOutstandingDues() {
-    const targetUrl = "http://localhost:8000/api/stats/remaining-dues";
+    const targetUrl = "https://school-management-system-backend-kappa.vercel.app/api/stats/remaining-dues";
 
     fetch(targetUrl)
         .then((response) => {
@@ -168,7 +168,7 @@ function fetchOutstandingDues() {
 
 // ----------------------for total students present --------------------------
 function fetchPresentToday() {
-    const targetUrl = "http://localhost:8000/api/stats/present-today";
+    const targetUrl = "https://school-management-system-backend-kappa.vercel.app/api/stats/present-today";
 
     fetch(targetUrl)
         .then((response) => {
@@ -195,7 +195,7 @@ function fetchPresentToday() {
 
 // ------------------for total students count ----------------
 function fetchTotalStudents() {
-    const targetUrl = "http://localhost:8000/api/stats/total-students";
+    const targetUrl = "https://school-management-system-backend-kappa.vercel.app/api/stats/total-students";
 
     fetch(targetUrl)
         .then((response) => {
@@ -233,7 +233,7 @@ function fetchTotalStudents() {
 // -------------2-TOTAL DEPARTMENTS -------------------------
 
 function fetchTotalDepartments() {
-    fetch("http://localhost:8000/api/stats/total-departments")
+    fetch("https://school-management-system-backend-kappa.vercel.app/api/stats/total-departments")
         .then(res => { if (!res.ok) throw new Error(); return res.json(); })
         .then(data => {
             const container = document.getElementById("qs-departments-value");
@@ -244,7 +244,7 @@ function fetchTotalDepartments() {
 
 // -------------3-TOTAL TEACHERS -------------------------
 function fetchTotalTeachers() {
-    fetch("http://localhost:8000/api/stats/total-teachers")
+    fetch("https://school-management-system-backend-kappa.vercel.app/api/stats/total-teachers")
         .then(res => { if (!res.ok) throw new Error(); return res.json(); })
         .then(data => {
             const container = document.getElementById("qs-teachers-value");
@@ -255,7 +255,7 @@ function fetchTotalTeachers() {
 
 // -------------4-TOTAL CLASSES -------------------------
 function fetchTotalClasses() {
-    fetch("http://localhost:8000/api/stats/total-classes")
+    fetch("https://school-management-system-backend-kappa.vercel.app/api/stats/total-classes")
         .then(res => { if (!res.ok) throw new Error(); return res.json(); })
         .then(data => {
             const container = document.getElementById("qs-classes-value");
@@ -271,7 +271,7 @@ function fetchTotalClasses() {
 async function renderAttendanceChart() {
   try {
     // 1. Fetch data from your backend API
-    const response = await fetch('http://localhost:8000/api/attendance-stats');
+    const response = await fetch('https://school-management-system-backend-kappa.vercel.app/api/attendance-stats');
     const apiData = await response.json();
 
     // 2. Initialize Chart.js using the API response arrays

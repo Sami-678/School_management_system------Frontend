@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 2. Fetch records from your running backend server
-    fetch('http://localhost:8000/api/exams')
+    fetch('https://school-management-system-backend-kappa.vercel.app/api/exams')
         .then(response => {
             if (!response.ok) {
                 throw new Error(`Server returned a status of ${response.status} (Route Not Found)`);

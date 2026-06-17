@@ -29,7 +29,7 @@ async function loadLiveTransactions() {
   
   try {
     // 1. Fetch live metrics from your server layout endpoint
-    const response = await fetch('http://localhost:8000/api/stats/recent-transactions');
+    const response = await fetch('https://school-management-system-backend-kappa.vercel.app/api/stats/recent-transactions');
     const records = await response.json();
     
     // 2. Clear old static mock rows safely
